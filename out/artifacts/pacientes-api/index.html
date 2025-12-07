@@ -1,0 +1,139 @@
+<!--
+  Examen Parcial 3
+  Autor: Kevin Yalama
+  Fecha: 06-12-2025
+  Versión 1: Plantilla básica HTML para el frontend.
+  Versión 2: Se agregan comentarios y se integra con Vue 3 y app.js.
+  Descripción: Página principal del sistema de gestión de pacientes.
+               Carga Vue 3, los estilos y el script app.js, y define
+               la estructura del formulario y la tabla de pacientes.
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"><!-- Codificación UTF-8 para soportar acentos y caracteres especiales. -->
+    <title>Gestión de Pacientes</title><!-- Título que se muestra en la pestaña del navegador. -->
+
+    <!-- Hoja de estilos CSS propia del proyecto. -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Vue 3 cargado desde CDN (versión global). -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+<!-- Contenedor principal de la aplicación Vue (id "app"). -->
+<div id="app" class="container">
+
+    <!-- Título principal de la página. -->
+    <h1>Sistema de Gestión de Pacientes</h1>
+
+    <!-- Componente de mensaje (de éxito o error) que se muestra condicionalmente. -->
+    <div v-if="mensaje" :class="['alert', mensajeTipo]">
+        {{ mensaje }}
+    </div>
+
+    <!-- Tarjeta que contiene el formulario de registro/edición. -->
+    <div class="card">
+        <!-- Título que cambia según si se está editando o registrando un paciente. -->
+        <h2>{{ editando ? 'Editar paciente' : 'Registrar paciente' }}</h2>
+
+        <!-- Formulario controlado por Vue. @submit.prevent evita el envío tradicional y llama a guardarPaciente(). -->
+        <form @submit.prevent="guardarPaciente">
+
+            <!-- Campo: Nombre. -->
+            <div class="form-row">
+                <label>Nombre:</label>
+                <input v-model="form.nombre" required><!-- v-model enlaza el input con form.nombre -->
+            </div>
+
+            <!-- Campo: Correo. -->
+            <div class="form-row">
+                <label>Correo:</label>
+                <input v-model="form.correo" type="email" required>
+            </div>
+
+            <!-- Campo: Edad. -->
+            <div class="form-row">
+                <label>Edad:</label>
+                <input v-model.number="form.edad" type="number" min="0" required>
+            </div>
+
+            <!-- Campo: Dirección. -->
+            <div class="form-row">
+                <label>Dirección:</label>
+                <input v-model="form.direccion">
+            </div>
+
+            <!-- Campo: Cédula. -->
+            <div class="form-row">
+                <label>Cédula:</label>
+                <input v-model="form.cedula" minlength="10" maxlength="10" required>
+            </div>
+
+            <!-- Botones de acción del formulario. -->
+            <div class="form-actions">
+                <button type="submit">
+                    {{ editando ? 'Actualizar' : 'Guardar' }}
+                </button>
+                <button type="button" class="secondary" @click="resetFormulario">
+                    Limpiar
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Tarjeta que contiene la tabla con el listado de pacientes. -->
+    <div class="card">
+        <h2>Listado de Pacientes</h2>
+
+        <!-- Tabla que muestra todos los pacientes almacenados. -->
+        <table class="tabla">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Edad</th>
+                <th>Activo</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- Fila generada dinámicamente por cada paciente en la lista. -->
+            <tr v-for="paciente in pacientes" :key="paciente.id">
+                <td>{{ paciente.id }}</td>
+                <td>{{ paciente.nombre }}</td>
+                <td>{{ paciente.correo }}</td>
+                <td>{{ paciente.edad }}</td>
+                <td>
+                    <!-- Etiqueta visual que indica si el paciente está activo o inactivo. -->
+                    <span :class="['badge', paciente.activo ? 'badge-activo' : 'badge-inactivo']">
+                      {{ paciente.activo ? 'Activo' : 'Inactivo' }}
+                    </span>
+                </td>
+                <td class="acciones">
+                    <!-- Botón para cargar los datos del paciente en el formulario y editar. -->
+                    <button @click="cargarParaEditar(paciente)">Editar</button>
+                    <!-- Botón para activar/desactivar el paciente. -->
+                    <button
+                            class="secondary"
+                            @click="toggleEstado(paciente)"
+                    >
+                        {{ paciente.activo ? 'Desactivar' : 'Activar' }}
+                    </button>
+                </td>
+            </tr>
+
+            <!-- Fila que se muestra cuando no hay pacientes en la lista. -->
+            <tr v-if="pacientes.length === 0">
+                <td colspan="6" class="no-data">No hay pacientes registrados</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Script con la lógica de Vue que maneja la interfaz. -->
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+/*
+ * Examen Parcial 3
+ * Autor: Kevin Yalama
+ * Fecha: 06-12-2025
+ * Versión 1: Estilos básicos para el formulario y la tabla.
+ * Versión 2: Se organiza el diseño en tarjetas y se añaden badges y alerts.
+ * Descripción: Define el estilo visual del frontend de gestión de pacientes:
+ *              disposición de tarjetas, tabla, botones, mensajes y etiquetas
+ *              de estado (activo/inactivo).
+ */
+
+/* Hace que el cálculo de tamaño incluya padding y border en width/height. */
+* {
+    box-sizing: border-box;
+}
+
+/* Estilo general del cuerpo de la página. */
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f3f4f6;       /* Color de fondo gris claro. */
+}
+
+/* Contenedor central que limita el ancho máximo de la página. */
+.container {
+    max-width: 1000px;
+    margin: 30px auto;         /* Centra el contenido horizontalmente. */
+    padding: 0 15px;
+}
+
+/* Título principal. */
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Tarjetas reutilizables para formulario y lista. */
+.card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);  /* Sombra suave. */
+}
+
+/* Título dentro de la tarjeta. */
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Fila de formulario: etiqueta + input. */
+.form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+/* Estilo de las etiquetas del formulario. */
+.form-row label {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    color: #374151;            /* Gris oscuro. */
+}
+
+/* Campos de texto del formulario. */
+.form-row input {
+    padding: 8px 10px;
+    border-radius: 4px;
+    border: 1px solid #d1d5db;
+    font-size: 0.95rem;
+}
+
+/* Efecto visual cuando el input está enfocado. */
+.form-row input:focus {
+    outline: none;
+    border-color: #2563eb;     /* Borde azul. */
+    box-shadow: 0 0 0 1px #2563eb20;
+}
+
+/* Contenedor de botones del formulario. */
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Estilo general de los botones. */
+button {
+    border: none;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    background: #2563eb;       /* Azul principal. */
+    color: white;
+    transition: background 0.15s;
+}
+
+/* Efecto hover en botones principales. */
+button:hover {
+    background: #1d4ed8;
+}
+
+/* Botón secundario (gris). */
+button.secondary {
+    background: #6b7280;
+}
+
+/* Hover del botón secundario. */
+button.secondary:hover {
+    background: #4b5563;
+}
+
+/* Tabla de pacientes. */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+/* Celdas de la tabla. */
+.tabla th,
+.tabla td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* Encabezado de la tabla. */
+.tabla th {
+    background: #f9fafb;
+    text-align: left;
+}
+
+/* Color de fondo cuando el cursor pasa sobre una fila. */
+.tabla tr:hover {
+    background: #f3f4f680;
+}
+
+/* Fila que indica ausencia de datos. */
+.no-data {
+    text-align: center;
+    padding: 15px 0;
+    color: #6b7280;
+}
+
+/* Contenedor para las acciones de cada fila. */
+.acciones {
+    display: flex;
+    gap: 6px;
+}
+
+/* Estilos base para las "badges" que muestran el estado. */
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Badge cuando el paciente está activo. */
+.badge-activo {
+    background: #d1fae5;   /* Verde suave. */
+    color: #065f46;        /* Verde oscuro. */
+}
+
+/* Badge cuando el paciente está inactivo. */
+.badge-inactivo {
+    background: #fee2e2;   /* Rojo suave. */
+    color: #991b1b;        /* Rojo oscuro. */
+}
+
+/* Contenedor general de mensajes (alertas). */
+.alert {
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+/* Estilo de mensaje de éxito. */
+.alert.ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Estilo de mensaje de error. */
+.alert.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
